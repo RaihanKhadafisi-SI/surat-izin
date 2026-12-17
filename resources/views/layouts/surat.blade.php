@@ -185,7 +185,52 @@
             display: grid;
             place-items: center;
         }
+
+        /* ===== Penghalusan tampilan ===== */
+        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+
+        .navbar { position: sticky; top: 0; z-index: 1030; padding-block: .8rem; }
+        .navbar .nav-link { transition: background .2s; }
+        .navbar .nav-link:hover { background: rgba(255, 255, 255, .12); }
+        .navbar .badge { border-radius: 999px; }
+
+        main h4 { font-weight: 800; letter-spacing: -.01em; }
+
+        .card { border: 1px solid #e3ece7; box-shadow: 0 6px 24px rgba(15, 60, 40, .07); }
+        .card-header { padding: 1rem 1.25rem; border-color: #e8efeb; }
+
+        /* kartu angka di dashboard admin */
+        .row > [class*="col-"] > .card.h-100 { transition: transform .2s, box-shadow .2s; }
+        .row > [class*="col-"] > .card.h-100:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(15, 60, 40, .13); }
+        .card .fs-2 { font-weight: 800 !important; color: var(--hijau-tua); }
+        .card.border-primary { background: linear-gradient(135deg, #fff 55%, #e7f0ff); }
+        .card.border-warning { background: linear-gradient(135deg, #fff 55%, #fff5d6); }
+        .card.border-info    { background: linear-gradient(135deg, #fff 55%, #ddf6fc); }
+        .card.border-success { background: linear-gradient(135deg, #fff 55%, #e1f4ea); }
+        .card.border-danger  { background: linear-gradient(135deg, #fff 55%, #fde8ea); }
+
+        /* tabel */
+        .table thead th { background: var(--hijau-muda); color: var(--hijau-tua); font-size: .85rem; padding: .9rem 1rem; }
+        .table tbody td { padding: .95rem 1rem; border-color: #edf2ef; }
+        .table-hover tbody tr:hover > * { --bs-table-bg-state: #f4faf7; }
+        .table .badge { border-radius: 999px; padding: .5em .9em; }
+
+        /* tab filter pimpinan */
+        .nav-pills { display: inline-flex; flex-wrap: wrap; gap: .25rem; padding: .35rem; background: #fff;
+                     border: 1px solid #e3ece7; border-radius: 999px; }
+        .nav-pills .nav-link { border-radius: 999px; font-weight: 600; }
+        @media (max-width: 575px) { .nav-pills { border-radius: 1rem; } }
+
+        .btn { transition: transform .15s, box-shadow .15s, background-color .15s; }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-success:hover { box-shadow: 0 6px 16px rgba(21, 115, 71, .3); }
+        .alert { border: 0; border-radius: .85rem; }
+
+        @keyframes muncul { from { opacity: 0; transform: translateY(8px); } }
+        main { animation: muncul .35s ease-out backwards; }
+        @media (prefers-reduced-motion: reduce) { main { animation: none; } .btn, .card { transition: none !important; } }
     </style>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>

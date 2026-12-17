@@ -116,4 +116,12 @@
         </div>
     </div>
 </div>
+<script>
+    // tanggal selesai tidak boleh sebelum tanggal mulai
+    const mulai = document.getElementById('tanggal_mulai');
+    const selesai = document.getElementById('tanggal_selesai');
+    const batasi = () => selesai.min = mulai.value;
+    mulai.addEventListener('change', batasi);
+    batasi();
+</script>
 @endsection
